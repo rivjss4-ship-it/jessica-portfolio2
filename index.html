@@ -1,0 +1,774 @@
+```html
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Jessica Rivera | Aspiring Academic Counselor</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+  <style>
+
+    *{
+      margin:0;
+      padding:0;
+      box-sizing:border-box;
+    }
+
+    :root{
+      --primary:#3b5f73;
+      --secondary:#6ea8a1;
+      --accent:#dff2ef;
+      --light:#f7faf9;
+      --dark:#24323d;
+      --gray:#667085;
+      --white:#ffffff;
+      --shadow:0 10px 30px rgba(0,0,0,0.08);
+      --radius:18px;
+    }
+
+    body{
+      font-family:'Inter',sans-serif;
+      background:var(--light);
+      color:var(--dark);
+      line-height:1.7;
+      scroll-behavior:smooth;
+    }
+
+    .container{
+      width:90%;
+      max-width:1150px;
+      margin:auto;
+    }
+
+    a{
+      text-decoration:none;
+    }
+
+    nav{
+      position:sticky;
+      top:0;
+      z-index:1000;
+      background:rgba(255,255,255,0.95);
+      backdrop-filter:blur(10px);
+      box-shadow:0 2px 10px rgba(0,0,0,0.05);
+    }
+
+    .nav-content{
+      display:flex;
+      justify-content:space-between;
+      align-items:center;
+      padding:18px 0;
+    }
+
+    .logo{
+      font-size:1.3rem;
+      font-weight:700;
+      color:var(--primary);
+    }
+
+    .nav-links{
+      display:flex;
+      gap:24px;
+    }
+
+    .nav-links a{
+      color:var(--dark);
+      font-weight:500;
+      transition:0.3s ease;
+    }
+
+    .nav-links a:hover{
+      color:var(--secondary);
+    }
+
+    .hero{
+      min-height:92vh;
+      display:flex;
+      align-items:center;
+      background:
+      linear-gradient(rgba(247,250,249,0.92),
+      rgba(247,250,249,0.94)),
+      url('https://images.unsplash.com/photo-1524995997946-a1c2e315a42f?q=80&w=1600&auto=format&fit=crop')
+      center/cover no-repeat;
+    }
+
+    .hero-content{
+      max-width:760px;
+    }
+
+    .hero h1{
+      font-size:4rem;
+      color:var(--primary);
+      line-height:1.1;
+      margin-bottom:18px;
+    }
+
+    .hero h2{
+      font-size:1.5rem;
+      color:var(--secondary);
+      margin-bottom:30px;
+      font-weight:500;
+    }
+
+    .hero p{
+      font-size:1.1rem;
+      color:var(--gray);
+      margin-bottom:35px;
+    }
+
+    .hero-buttons{
+      display:flex;
+      flex-wrap:wrap;
+      gap:16px;
+    }
+
+    .btn{
+      padding:14px 26px;
+      border-radius:50px;
+      font-weight:600;
+      display:inline-block;
+      transition:0.3s ease;
+    }
+
+    .btn-primary{
+      background:var(--primary);
+      color:white;
+    }
+
+    .btn-primary:hover{
+      background:#2e4c5c;
+      transform:translateY(-3px);
+    }
+
+    .btn-secondary{
+      border:2px solid var(--primary);
+      color:var(--primary);
+      background:white;
+    }
+
+    .btn-secondary:hover{
+      background:var(--accent);
+    }
+
+    section{
+      padding:90px 0;
+    }
+
+    .section-title{
+      text-align:center;
+      margin-bottom:60px;
+    }
+
+    .section-title h2{
+      font-size:2.5rem;
+      color:var(--primary);
+      margin-bottom:12px;
+    }
+
+    .section-title p{
+      color:var(--gray);
+      max-width:700px;
+      margin:auto;
+    }
+
+    .card{
+      background:white;
+      border-radius:var(--radius);
+      padding:35px;
+      box-shadow:var(--shadow);
+      transition:0.3s ease;
+    }
+
+    .card:hover{
+      transform:translateY(-6px);
+    }
+
+    .about-grid{
+      display:grid;
+      grid-template-columns:1fr 1fr;
+      gap:35px;
+    }
+
+    .quote{
+      margin-top:25px;
+      padding:24px;
+      border-left:5px solid var(--secondary);
+      background:var(--accent);
+      border-radius:12px;
+      font-style:italic;
+    }
+
+    .education-grid{
+      display:grid;
+      grid-template-columns:repeat(auto-fit,minmax(260px,1fr));
+      gap:25px;
+    }
+
+    .education-card h3{
+      color:var(--primary);
+      margin-bottom:10px;
+    }
+
+    .education-card ul{
+      padding-left:18px;
+      margin-top:15px;
+    }
+
+    .experience-grid{
+      display:grid;
+      gap:30px;
+    }
+
+    .experience-card h3{
+      color:var(--primary);
+      margin-bottom:14px;
+    }
+
+    .highlight{
+      margin-top:18px;
+      background:#eef8fb;
+      padding:18px;
+      border-radius:12px;
+    }
+
+    .skills-grid{
+      display:grid;
+      grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+      gap:25px;
+    }
+
+    .skill-box h3{
+      margin-bottom:18px;
+      color:var(--primary);
+    }
+
+    .skill-list{
+      display:grid;
+      gap:12px;
+    }
+
+    .skill-item{
+      display:flex;
+      align-items:center;
+      gap:12px;
+      background:#f9fafb;
+      padding:14px;
+      border-radius:12px;
+    }
+
+    .icon{
+      width:40px;
+      height:40px;
+      border-radius:50%;
+      background:var(--accent);
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      font-size:1.1rem;
+    }
+
+    .contact-wrapper{
+      max-width:760px;
+      margin:auto;
+    }
+
+    form{
+      display:grid;
+      gap:20px;
+      margin-top:35px;
+    }
+
+    input,
+    textarea{
+      padding:16px;
+      border:1px solid #d1d5db;
+      border-radius:12px;
+      font-size:1rem;
+      font-family:inherit;
+    }
+
+    textarea{
+      min-height:160px;
+      resize:vertical;
+    }
+
+    button{
+      border:none;
+      cursor:pointer;
+    }
+
+
+    footer{
+      text-align:center;
+      padding:30px;
+      background:white;
+      color:var(--gray);
+      margin-top:40px;
+    }
+
+    @media(max-width:800px){
+
+      .hero h1{
+        font-size:2.8rem;
+      }
+
+      .about-grid{
+        grid-template-columns:1fr;
+      }
+    }
+
+    @media(max-width:540px){
+
+      .nav-content{
+        flex-direction:column;
+        gap:14px;
+      }
+
+      .nav-links{
+        flex-wrap:wrap;
+        justify-content:center;
+      }
+
+      .hero{
+        text-align:center;
+      }
+
+      .hero-buttons{
+        justify-content:center;
+      }
+
+      .hero h1{
+        font-size:2.3rem;
+      }
+
+      .section-title h2{
+        font-size:2rem;
+      }
+    }
+
+  </style>
+</head>
+
+<body>
+
+  <nav>
+
+    <div class="container nav-content">
+
+      <div class="logo">
+        Jessica Rivera
+      </div>
+
+      <div class="nav-links">
+        <a href="#about">About</a>
+        <a href="#education">Education</a>
+        <a href="#experience">Experience</a>
+        <a href="#skills">Skills</a>
+        <a href="#contact">Contact</a>
+      </div>
+
+    </div>
+
+  </nav>
+
+  <header class="hero">
+
+    <div class="container hero-content">
+
+      <h1>Jessica Rivera</h1>
+
+      <h2>
+        Psychology Student | Aspiring Academic Counselor
+      </h2>
+
+      <p>
+        Dedicated Psychology student and future Academic Counselor committed
+        to guiding students through their educational journeys. I specialize in
+        creating clear, accessible pathways for student success through empathy,
+        communication, and strategic planning.
+      </p>
+
+      <div class="hero-buttons">
+
+        <a href="#experience" class="btn btn-primary">
+          View My Experience
+        </a>
+
+        <a href="#contact" class="btn btn-secondary">
+          Contact Me
+        </a>
+
+      </div>
+
+    </div>
+
+  </header>
+
+  <section id="about">
+
+    <div class="container">
+
+      <div class="section-title">
+
+        <h2>About Me</h2>
+
+        <p>
+          Building trust through empathy, resilience, and student-centered support.
+        </p>
+
+      </div>
+
+      <div class="about-grid">
+
+        <div class="card">
+
+          <h3>My Journey</h3>
+
+          <p>
+            My passion for psychology and academic support comes from understanding
+            firsthand how challenging educational pathways can be. Through online
+            learning, balancing family responsibilities, and overcoming personal
+            challenges, I developed a deep appreciation for accessible,
+            compassionate student support.
+          </p>
+
+          <br>
+
+          <p>
+            These experiences strengthened my patience, adaptability, communication
+            skills, and ability to connect with students from diverse backgrounds.
+            I strive to help students feel supported, confident, and empowered
+            throughout their educational journey.
+          </p>
+
+          <br>
+
+          <p>
+            My experience in Quality Control at the USDA honed my ability
+            to manage complex data with precision and attention to detail.
+            I will translate those analytical and organizational skills
+            into the field of Academic Counseling, ensuring that every
+            student’s educational plan is accurate, compliant, and optimized
+            for long-term success.
+          </p>
+
+        </div>
+
+        <div class="card">
+
+          <h3>My Philosophy</h3>
+
+          <div class="quote">
+            “I believe that every student deserves a clear roadmap to their goals.
+            My philosophy centers on accessibility, patience, and creating clear,
+            supportive pathways that help students achieve their educational goals.”
+          </div>
+
+        </div>
+
+      </div>
+
+    </div>
+
+  </section>
+
+  <section id="education">
+
+    <div class="container">
+
+      <div class="section-title">
+
+        <h2>Education & Certifications</h2>
+
+        <p>
+          A strong academic foundation focused on psychology,
+          education, student development, and communication.
+        </p>
+
+      </div>
+
+      <div class="education-grid">
+
+        <div class="card education-card">
+
+          <h3>Bachelor of Arts in Psychology</h3>
+
+          <p><strong>San Francisco State University (SFSU)</strong></p>
+
+          <p>Current Student</p>
+
+        </div>
+
+        <div class="card education-card">
+
+          <h3>Associate in Arts (A.A.) in General Psychology</h3>
+
+          <p><strong>Barstow Community College</strong></p>
+
+          <p>Graduated: May 2025</p>
+
+        </div>
+
+        <div class="card education-card">
+
+          <h3>Associate in Science (A.S.) in Early Childhood Education (AECE)</h3>
+
+          <p><strong>Barstow Community College</strong></p>
+
+          <p>Graduated: May 2025</p>
+
+        </div>
+
+        <div class="card education-card">
+
+          <h3>Associate in Science (A.S.) in Administration of Justice</h3>
+
+          <p><strong>Barstow Community College</strong></p>
+
+          <p>Graduated: May 2025</p>
+
+        </div>
+
+        <div class="card education-card">
+
+          <h3>Certification in Early Childhood Education (AECE)</h3>
+
+          <p><strong>Barstow Community College</strong></p>
+
+          <p>Completed: May 2025</p>
+
+        </div>
+
+        <div class="card education-card">
+
+          <h3>Relevant Coursework</h3>
+
+          <ul>
+            <li>Stress Management</li>
+            <li>Conflict Resolution</li>
+            <li>Team Building</li>
+            <li>General Psychology</li>
+            <li>Child Development</li>
+            <li>Communication Studies</li>
+          </ul>
+
+        </div>
+
+      </div>
+
+    </div>
+
+  </section>
+
+  <section id="experience">
+
+    <div class="container">
+
+      <div class="section-title">
+
+        <h2>Professional Experience</h2>
+
+        <p>
+          Demonstrating versatility through compliance, education,
+          organization, and student support.
+        </p>
+
+      </div>
+
+      <div class="experience-grid">
+
+        <div class="card experience-card">
+
+          <h3>Quality Control & Data Management (USDA / SSA)</h3>
+
+          <p>
+            Experienced in maintaining accuracy, compliance, and organization
+            within high-stakes environments requiring attention to detail,
+            communication, and analytical thinking.
+          </p>
+
+          <div class="highlight">
+
+            <strong>Key Highlight:</strong>
+
+            Promoted to Quality Control with responsibility for ensuring
+            100% compliance and maintaining operational standards in
+            regulated environments.
+
+          </div>
+
+        </div>
+
+        <div class="card experience-card">
+
+          <h3>Educational Support (Child Care / Teacher Aide)</h3>
+
+          <p>
+            Supported diverse student populations through guidance,
+            communication, classroom assistance, and social-emotional
+            development strategies in educational settings.
+          </p>
+
+          <div class="highlight">
+
+            <strong>Key Highlight:</strong>
+
+            Fostered inclusive learning environments while helping
+            students build confidence, emotional regulation,
+            and interpersonal skills.
+
+          </div>
+
+        </div>
+
+      </div>
+
+    </div>
+
+  </section>
+
+  <section id="skills">
+
+    <div class="container">
+
+      <div class="section-title">
+
+        <h2>Skills</h2>
+
+        <p>
+          Combining technical expertise with counseling-focused
+          interpersonal strengths.
+        </p>
+
+      </div>
+
+      <div class="skills-grid">
+
+        <div class="card skill-box">
+
+          <h3>Technical Skills</h3>
+
+          <div class="skill-list">
+
+            <div class="skill-item">
+              <div class="icon">💻</div>
+              <span>MS Office Suite</span>
+            </div>
+
+            <div class="skill-item">
+              <div class="icon">📊</div>
+              <span>Data Collection & Inspection</span>
+            </div>
+
+            <div class="skill-item">
+              <div class="icon">📁</div>
+              <span>Document Management Systems</span>
+            </div>
+
+            <div class="skill-item">
+              <div class="icon">🧠</div>
+              <span>Human Factors Design</span>
+            </div>
+
+          </div>
+
+        </div>
+
+        <div class="card skill-box">
+
+          <h3>Counseling Soft Skills</h3>
+
+          <div class="skill-list">
+
+            <div class="skill-item">
+              <div class="icon">🤝</div>
+              <span>Empathy & Active Listening</span>
+            </div>
+
+            <div class="skill-item">
+              <div class="icon">⚖️</div>
+              <span>Conflict Resolution</span>
+            </div>
+
+            <div class="skill-item">
+              <div class="icon">🗺️</div>
+              <span>Strategic Planning</span>
+            </div>
+
+            <div class="skill-item">
+              <div class="icon">🌱</div>
+              <span>Patience & Adaptability</span>
+            </div>
+
+          </div>
+
+        </div>
+
+      </div>
+
+    </div>
+
+  </section>
+
+  <section id="contact">
+
+    <div class="container">
+
+      <div class="section-title">
+
+        <h2>Contact</h2>
+
+        <p>
+          I look forward to discussing how I can support
+          student success in your organization!
+        </p>
+
+      </div>
+
+      <div class="contact-wrapper card">
+
+        <form>
+
+          <input
+            type="text"
+            placeholder="Your Name"
+            required
+          >
+
+          <input
+            type="email"
+            placeholder="Your Email"
+            required
+          >
+
+          <textarea
+            placeholder="Your Message"
+            required
+          ></textarea>
+
+          <button type="submit" class="btn btn-primary">
+            Send Message
+          </button>
+
+        </form>
+
+
+
+      </div>
+
+    </div>
+
+  </section>
+
+  <footer>
+    © 2026 Jessica Rivera | Aspiring Academic Counselor
+  </footer>
+
+</body>
+</html>
+```
